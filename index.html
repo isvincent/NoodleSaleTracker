@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>\u53F0\u7063\u6CE1\u9EB5\u7279\u50F9\u8FFD\u8E64\u5668\uFF5C\u6CE1\u9EB5\u7279\u50F9\u96F7\u9054</title>
+  <meta name="description" content="\u8FFD\u8E64\u53F0\u7063 7-ELEVEN\u3001\u5168\u5BB6\u3001\u840A\u723E\u5BCC\u3001OKmart \u8207\u5168\u806F\u7684\u6CE1\u9EB5\u7279\u50F9\uFF0C\u81EA\u52D5\u63DB\u7B97\u6BCF\u5305\u50F9\u683C\u3001\u6A19\u793A\u5230\u671F\u5012\u6578\u8207\u8DE8\u5E97\u6700\u4FBF\u5B9C\u3002" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#d92323" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171210" />
+  <!-- PWA -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="\u6CE1\u9EB5\u96F7\u9054" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png" />
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="\u53F0\u7063\u6CE1\u9EB5\u7279\u50F9\u8FFD\u8E64\u5668\uFF5C\u6CE1\u9EB5\u7279\u50F9\u96F7\u9054" />
+  <meta property="og:description" content="\u4E94\u5BB6\u4E00\u8D77\u6BD4\uFF1A\u55AE\u5305\u50F9\u63DB\u7B97\u3001\u5230\u671F\u5012\u6578\u3001\u8DE8\u5E97\u6700\u4FBF\u5B9C\u3001\u6536\u85CF\u8207\u76EE\u6A19\u50F9\u3002" />
+  <meta property="og:image" content="./icons/icon-512.png" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+  <script src="./assets/app.js" defer></script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <h1>\u{1f35c} \u6CE1\u9EB5\u7279\u50F9\u96F7\u9054</h1>
+        <div class="hero-actions">
+          <span id="netBadge" class="net-badge" hidden>\u96E2\u7DDA\u6A21\u5F0F</span>
+          <button id="installBtn" type="button" class="btn btn-primary" hidden>\u5B89\u88DD App</button>
+        </div>
+      </div>
+      <p class="updated" id="updatedLine">\u8F09\u5165\u512A\u60E0\u8CC7\u6599\u4E2D\u2026</p>
+      <section id="heroCard" aria-label="\u4ECA\u65E5\u6700\u6BBA"></section>
+    </header>
+
+    <section class="filters" aria-label="\u7BE9\u9078">
+      <div id="storeChips" class="chips" role="group" aria-label="\u4F9D\u901A\u8DEF\u7BE9\u9078"></div>
+      <div class="filter-row">
+        <input id="searchInput" type="search" aria-label="\u641C\u5C0B\u6CE1\u9EB5\u6216\u54C1\u724C" placeholder="\u641C\u5C0B\uFF1A\u8F9B\u62C9\u9EB5\u3001\u7DAD\u529B\u3001\u725B\u8089\u2026" />
+        <select id="sortSelect" aria-label="\u6392\u5E8F\u65B9\u5F0F">
+          <option value="ending">\u5FEB\u5230\u671F\u512A\u5148</option>
+          <option value="price">\u55AE\u5305\u50F9\u4F4E\u2192\u9AD8</option>
+          <option value="discount">\u6298\u6263\u5927\u2192\u5C0F</option>
+        </select>
+      </div>
+      <div class="check-row">
+        <label><input id="onlyWatched" type="checkbox" /> \u53EA\u770B\u6536\u85CF \u2764\uFE0F</label>
+        <label><input id="showEnded" type="checkbox" /> \u542B\u5DF2\u7D50\u675F\uFF08\u6B77\u53F2\u50F9\u683C\uFF09</label>
+      </div>
+    </section>
+
+    <section aria-label="\u512A\u60E0\u6E05\u55AE">
+      <div id="dealGrid" class="grid" aria-live="polite"></div>
+      <p class="fineprint">
+        \u8CC7\u6599\u4F86\u81EA\u4E94\u5BB6\u516C\u958B\u512A\u60E0\u8CC7\u8A0A\u8207\u65B0\u805E\u6574\u7406\uFF1B\u55AE\u5305\u50F9\u70BA\u4F9D\u512A\u60E0\u65B9\u5F0F\u63DB\u7B97\uFF08\u8CB71\u90011\uFF1D\u539F\u50F9\u00F72\u3001\u7B2C2\u4EF6X\u5143\uFF1D(\u539F\u50F9+X)\u00F72\u3001\u7B2C2\u4EF66\u6298\uFF1D\u539F\u50F9\u00D70.8\u3001\u4EFB2\u4EF6Z\u5143\uFF1DZ\u00F72\u3001\u888B\u88DD\uFF1D\u7E3D\u50F9\u00F7\u5165\u6578\uFF09\uFF0C
+        \u7F3A\u539F\u50F9\u6642\u53EA\u6A19\u7D04\u7701\u5E7E%\uFF0C\u4E0D\u4E82\u731C\u50F9\u683C\u3002\u5BE6\u969B\u552E\u50F9\u3001\u54C1\u9805\u8207\u5EAB\u5B58\u4EE5\u9580\u5E02\u516C\u544A\u70BA\u6E96\uFF0C\u9EDE\u6BCF\u5F35\u5361\u7684\u4F86\u6E90\u53EF\u67E5\u8B49\u539F\u6587\u3002
+      </p>
+    </section>
+
+    <section class="watches" aria-label="\u6211\u7684\u6536\u85CF">
+      <h2>\u2764\uFE0F \u6211\u7684\u6536\u85CF\u8207\u76EE\u6A19\u50F9</h2>
+      <p class="dim">\u5148\u8F38\u5165\u60F3\u8FFD\u7684\u6CE1\u9EB5\uFF08\u54C1\u724C\u6216\u95DC\u9375\u5B57\u5C31\u597D\uFF0C\u5982\u300C\u8F9B\u62C9\u9EB5\u300D\u300C\u7DAD\u529B\u70B8\u91AC\u9EB5\u300D\uFF09\uFF0C\u6709\u7279\u50F9\u6703\u5728\u9019\u88E1\u986F\u793A\u6700\u4F4E\u50F9\uFF0C\u9054\u5230\u76EE\u6A19\u50F9\u6703\u4EAE \u{1f3af}\u3002\u6536\u85CF\u53EA\u5B58\u5728\u9019\u53F0\u88DD\u7F6E\u7684\u700F\u89BD\u5668\uFF08localStorage\uFF09\uFF0C\u4E0D\u6703\u4E0A\u50B3\u3002</p>
+      <form id="addWatchForm" class="watch-form">
+        <input id="watchKeyword" type="text" maxlength="60" aria-label="\u60F3\u8FFD\u8E64\u7684\u6CE1\u9EB5\u540D\u7A31\u6216\u95DC\u9375\u5B57" placeholder="\u60F3\u8FFD\u54EA\u6B3E\uFF1F\u4F8B\u5982\uFF1A\u8F9B\u62C9\u9EB5\u3001\u7DAD\u529B\u70B8\u91AC\u9EB5" />
+        <label class="target-label">\u76EE\u6A19\u50F9
+          <input id="watchTarget" type="number" min="1" max="500" step="0.5" inputmode="decimal" aria-label="\u8FFD\u8E64\u76EE\u6A19\u50F9\uFF08\u6BCF\u5305\uFF0C\u53EF\u7559\u7A7A\uFF09" placeholder="\u53EF\u7559\u7A7A" /> \u5143/\u5305
+        </label>
+        <button type="submit" class="btn btn-primary">\uFF0B \u52A0\u5165\u8FFD\u8E64</button>
+        <span id="watchNotice" class="notice" aria-live="polite"></span>
+      </form>
+      <ul id="watchList" class="watch-list"></ul>
+    </section>
+
+    <footer class="footer">
+      <p>\u53F0\u7063\u6CE1\u9EB5\u7279\u50F9\u8FFD\u8E64\u5668\u30FB7-ELEVEN\uFF0F\u5168\u5BB6\uFF0F\u840A\u723E\u5BCC\uFF0FOKmart\uFF0F\u5168\u806F</p>
+      <p class="dim">\u672C\u7AD9\u70BA\u975C\u614B PWA\uFF1A\u53EF\u5B89\u88DD\u5230\u4E3B\u756B\u9762\u3001\u96E2\u7DDA\u770B\u4E0A\u6B21\u8CC7\u6599\u3002\u512A\u60E0\u8CC7\u6599\u5728 <code>data/deals.json</code>\uFF0C\u66F4\u65B0\u65B9\u5F0F\u898B README.md\u3002</p>
+    </footer>
+  </main>
+  <noscript><p style="text-align:center;padding:2rem">\u9700\u8981\u555F\u7528 JavaScript \u624D\u80FD\u986F\u793A\u6CE1\u9EB5\u7279\u50F9\u6E05\u55AE\u3002</p></noscript>
+</body>
+</html>
